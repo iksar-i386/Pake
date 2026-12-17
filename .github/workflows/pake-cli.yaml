@@ -100,7 +100,7 @@ jobs:
 
       - name: Build App (Linux/macOS)
         if: runner.os != 'Windows'
-        timeout-minutes: 25
+        timeout-minutes: 90
         shell: bash
         env:
           INPUT_URL: ${{ inputs.url }}
@@ -170,7 +170,7 @@ jobs:
 
       - name: Build App (Windows)
         if: runner.os == 'Windows'
-        timeout-minutes: 25
+        timeout-minutes: 90
         shell: pwsh
         env:
           INPUT_URL: ${{ inputs.url }}
@@ -250,7 +250,7 @@ jobs:
         with:
           name: ${{ inputs.name }}-macOS
           path: ${{ inputs.name }}.dmg
-          retention-days: 3
+          retention-days: 5
 
       # The CLI lowercases and hyphenates Linux names, so match packages by extension.
       - name: Upload DEB (Linux)
